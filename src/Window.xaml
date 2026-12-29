@@ -1,0 +1,59 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="E-VPN" Width="390" Height="596" WindowStyle="None" ResizeMode="NoResize" Background="Transparent" AllowsTransparency="True" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" Foreground="#FAFAFA" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="White"/><Setter Property="FontSize" Value="14"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Background" Value="#303030"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border CornerRadius="21" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".86"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".65"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Border CornerRadius="29" BorderThickness="1" BorderBrush="#535353">
+  <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint=".53,1"><GradientStop Color="#414141" Offset="0"/><GradientStop Color="#242424" Offset=".43"/><GradientStop Color="#131313" Offset="1"/></LinearGradientBrush></Border.Background>
+  <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="72"/><RowDefinition/><RowDefinition Height="164"/></Grid.RowDefinitions>
+   <Grid Name="Bar" Background="Transparent" Margin="16,0,12,0">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Image Name="Logo" Width="37" Height="37"/><TextBlock FontSize="21" FontWeight="SemiBold" Margin="10,2,0,0">E-VPN</TextBlock></StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <Button Name="Min" Width="36" Height="36" Background="Transparent" AutomationProperties.Name="Minimize"><Path Stroke="White" StrokeThickness="1.4" Data="M0 6 H12"/></Button>
+     <Button Name="Quit" Width="36" Height="36" Background="Transparent" AutomationProperties.Name="Close window" ToolTip="Close window. WARP keeps its current state."><Path Stroke="White" StrokeThickness="1.4" Data="M0 0 L11 11 M0 11 L11 0"/></Button>
+    </StackPanel>
+   </Grid>
+   <StackPanel Grid.Row="1" VerticalAlignment="Center">
+    <TextBlock Name="Status" FontSize="33" FontWeight="Medium" TextAlignment="Center">Checking</TextBlock>
+    <TextBlock Name="Info" FontSize="14" Foreground="#C4C4C4" Height="43" Margin="18,6,18,0" TextAlignment="Center" TextWrapping="Wrap">Cloudflare WARP</TextBlock>
+    <Grid Height="172">
+     <Canvas Name="Waves" IsHitTestVisible="False" ClipToBounds="True"/>
+     <Button Name="Switch" Background="Transparent" Width="174" Height="94" AutomationProperties.Name="Toggle VPN">
+      <Border Background="#111111" Width="172" Height="92" CornerRadius="46" Padding="5">
+       <Grid>
+        <Border CornerRadius="41"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#2C2C2C" Offset="0"/><GradientStop Color="#5A5A5A" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+        <Border Name="Active" CornerRadius="41" Opacity="0"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#ACACAC" Offset="0"/><GradientStop Color="#EEEEEE" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+        <Grid Name="Knob" Width="70" Height="70" HorizontalAlignment="Left" Margin="6,0,0,0">
+         <Grid.RenderTransform><TranslateTransform X="0"/></Grid.RenderTransform>
+         <Ellipse><Ellipse.Fill><LinearGradientBrush StartPoint="0,0" EndPoint=".2,1"><GradientStop Color="White" Offset="0"/><GradientStop Color="#C2C2C2" Offset="1"/></LinearGradientBrush></Ellipse.Fill>
+          <Ellipse.Effect><DropShadowEffect Color="Black" BlurRadius="7" ShadowDepth="3" Opacity=".4"/></Ellipse.Effect></Ellipse>
+         <Path Data="M12 0 L12 11 M5 4 A11 11 0 1 0 19 4" Stroke="#323232" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stretch="None" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Grid>
+       </Grid>
+      </Border>
+     </Button>
+    </Grid>
+   </StackPanel>
+   <StackPanel Grid.Row="2" Margin="22,0">
+    <Button Name="Provider" Height="54">Open Cloudflare WARP</Button>
+    <Button Name="Details" Height="54" Margin="0,10,0,0">Network details</Button>
+    <TextBlock Foreground="#B8B8B8" FontSize="12" TextAlignment="Center" Margin="0,12,0,0">E-VPN    /    0.1</TextBlock>
+   </StackPanel>
+   <Border Name="Sheet" Visibility="Collapsed" Grid.Row="1" Grid.RowSpan="2" CornerRadius="25" Margin="12" Background="#212121" Padding="20">
+    <DockPanel><TextBlock DockPanel.Dock="Top" FontSize="22" Margin="0,0,0,18">Network details</TextBlock><Button Name="Done" DockPanel.Dock="Bottom" Height="47">Done</Button>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock Name="Report" FontFamily="Consolas" FontSize="14" TextWrapping="Wrap" Foreground="#DDDDDD"/></ScrollViewer></DockPanel>
+   </Border>
+  </Grid>
+ </Border>
+</Window>

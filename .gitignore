@@ -12,3 +12,7 @@ local.properties
 *.apk
 *.exe
 *.idsig
+*.dpapi
+/dist/
+!website/downloads/*.apk
+!website/downloads/*.exe
