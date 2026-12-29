@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 using System.Windows.Automation;
 [assembly: AssemblyTitle("E-VPN")]
 [assembly: AssemblyCompany("EL Ecosystem")]
-[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyVersion("0.1.2.0")]
 class EVPN {
  readonly string home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Cloudflare","Cloudflare WARP");
  string cli { get {return Path.Combine(home,"warp-cli.exe");} }

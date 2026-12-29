@@ -6,7 +6,7 @@ import java.nio.*;
 import java.nio.file.*;
 import javax.imageio.ImageIO;
 
-/** Package the EL shield master for desktop, Android, and the web. Run in src/. */
+/** Package the circular EL monogram master for desktop, Android, and the web. Run in src/. */
 class Mark {
  static BufferedImage resize(BufferedImage src,int size){
   BufferedImage im=new BufferedImage(size,size,BufferedImage.TYPE_INT_ARGB);
@@ -29,7 +29,7 @@ class Mark {
   return png.toByteArray();
  }
  public static void main(String[] args)throws Exception{
-  BufferedImage src=ImageIO.read(Paths.get("EL-Shield.png").toFile());
+  BufferedImage src=ImageIO.read(Paths.get("EL-Ring.png").toFile());
   if(src.getHeight()!=src.getWidth())throw new IllegalArgumentException("Square master expected");
   int[] sizes={256,128,96,64,48,40,32,24,20,16};
   ByteBuffer dir=ByteBuffer.allocate(6+16*sizes.length).order(ByteOrder.LITTLE_ENDIAN);

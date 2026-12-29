@@ -68,7 +68,7 @@ public final class Main extends Activity {
   profile=action("Import WireGuard profile");profile.setOnClickListener(v->options());add(col,profile,57,0);
   add(col,new View(this),10,0);
   tools=action("Network details");tools.setOnClickListener(v->details());add(col,tools,54,0);
-  TextView footer=label("E-VPN    /    0.1.1",12,0xffb8b8b8);add(col,footer,42,0);
+  TextView footer=label("E-VPN    /    0.1.2",12,0xffb8b8b8);add(col,footer,42,0);
   ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.addView(box);setContentView(scroll);
  }
  boolean has(){return Profiles.path(this).toFile().isFile();}

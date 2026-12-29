@@ -1,4 +1,4 @@
-E-VPN 0.1.1
+E-VPN 0.1.2
 EL Ecosystem / Ali Raed
 
 The Android client includes the WireGuard Android tunnel library
