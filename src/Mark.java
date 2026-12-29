@@ -1,20 +1,47 @@
 import java.awt.*;
+import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.nio.*;
 import java.nio.file.*;
 import javax.imageio.ImageIO;
+
+/** Package the EL shield master for desktop, Android, and the web. Run in src/. */
 class Mark {
- public static void main(String[] args)throws Exception {
-  BufferedImage im=new BufferedImage(256,256,BufferedImage.TYPE_INT_ARGB);
-  Graphics2D g=im.createGraphics(); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
-  g.setPaint(new GradientPaint(0,0,new Color(0x494949),150,245,new Color(0x121212)));
-  g.fillRoundRect(0,0,256,256,70,70);
-  g.translate(128,128);g.shear(-.31,0);g.setPaint(new GradientPaint(0,-65,Color.WHITE,0,60,new Color(0xbababa)));
-  for(int i=-1;i<=1;i++){int h= i==0?134:i<0?78:105;g.fillRoundRect(i*42-15,56-h,30,h,10,10);}
-  g.dispose();
-  ImageIO.write(im,"png",Paths.get("relay.png").toFile());
-  byte[] png=Files.readAllBytes(Paths.get("relay.png")); ByteBuffer b=ByteBuffer.allocate(22+png.length).order(ByteOrder.LITTLE_ENDIAN);
-  b.putShort((short)0).putShort((short)1).putShort((short)1).putInt(0).putShort((short)1).putShort((short)32).putInt(png.length).putInt(22).put(png);
-  Files.write(Paths.get("relay.ico"),b.array());
+ static BufferedImage resize(BufferedImage src,int size){
+  BufferedImage im=new BufferedImage(size,size,BufferedImage.TYPE_INT_ARGB);
+  Graphics2D g=im.createGraphics();
+  g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+  g.drawImage(src,0,0,size,size,null);g.dispose();return im;
+ }
+ static byte[] tile(BufferedImage src,int size)throws Exception{
+  int n=size*4;
+  BufferedImage im=new BufferedImage(n,n,BufferedImage.TYPE_INT_ARGB);
+  Graphics2D g=im.createGraphics();
+  g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
+  g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+  g.fill(new RoundRectangle2D.Double(0,0,n,n,n*.42,n*.42));
+  g.setComposite(AlphaComposite.SrcIn);
+  g.drawImage(src,0,0,n,n,null);g.dispose();
+  im=resize(resize(im,size*2),size);
+  ByteArrayOutputStream png=new ByteArrayOutputStream();
+  ImageIO.write(im,"png",png);
+  return png.toByteArray();
+ }
+ public static void main(String[] args)throws Exception{
+  BufferedImage src=ImageIO.read(Paths.get("EL-Shield.png").toFile());
+  if(src.getHeight()!=src.getWidth())throw new IllegalArgumentException("Square master expected");
+  int[] sizes={256,128,96,64,48,40,32,24,20,16};
+  ByteBuffer dir=ByteBuffer.allocate(6+16*sizes.length).order(ByteOrder.LITTLE_ENDIAN);
+  dir.putShort((short)0).putShort((short)1).putShort((short)sizes.length);
+  ByteArrayOutputStream payload=new ByteArrayOutputStream();
+  for(int s:sizes){
+   byte[] png=tile(src,s);
+   if(s==256)Files.write(Paths.get("relay.png"),png);
+   if(s==48)Files.write(Paths.get("favicon-48.png"),png);
+   dir.put((byte)s).put((byte)s).putShort((short)0).putShort((short)1).putShort((short)32).putInt(png.length).putInt(dir.capacity()+payload.size());
+   payload.write(png);
+  }
+  try(var out=Files.newOutputStream(Paths.get("relay.ico"))){out.write(dir.array());payload.writeTo(out);}
  }
 }

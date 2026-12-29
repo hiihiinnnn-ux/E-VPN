@@ -1,4 +1,4 @@
-# Build E-VPN 0.1
+# Build E-VPN 0.1.1
 
 Run the PowerShell scripts from a local checkout on Windows with a JDK 21, Python 3, .NET Framework 4.8 and the Windows SDK components below. Outputs go to dist. The website directory is separate.
 
@@ -17,3 +17,7 @@ The direct D8 build uses ArraySet.java for the one empty set constructor used by
 ## Release checks
 
 Validate apksigner and alignment, profile import, rejection of malformed input, permission denial, actual peer handshake, split routes, DNS and IPv6. Test Windows with WARP missing, registered, connected and disconnected. Confirm that the preview shows no false successful connection when the provider is unreachable. Recompute both checksums when updating downloads.
+
+## App icons
+
+The EL shield master is in src/EL-Shield.png. Run `java Mark.java` from src with JDK 21 to regenerate the ten Windows icon sizes, shared app image and browser icon. Copy relay.png to website/mark.png and favicon-48.png to website/shield-48.png when changing artwork.

@@ -4,9 +4,13 @@
 
 [Website](https://vpn.e-os.space) · [Android APK](https://vpn.e-os.space/downloads/E-VPN-Android.apk) · [Windows EXE](https://vpn.e-os.space/downloads/E-VPN-Windows.exe) · [SHA-256](website/SHA256SUMS.txt)
 
-**0.1.0 · Developer preview** by Ali Raed
+**0.1.1 · Developer preview** by Ali Raed
 
 E-VPN combines a grayscale connection switch with local network details. Android connects to a WireGuard peer using a profile you supply. Windows controls the official Cloudflare WARP service. The website serves static files. The project operates no VPN gateways of its own.
+
+## 0.1.1
+
+The new EL shield is used on Windows, Android and the website. This visual update preserves the connection behavior and the Android signing identity.
 
 ## Android
 
