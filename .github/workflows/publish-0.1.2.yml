@@ -1,0 +1,79 @@
+name: Publish E-VPN 0.1.2
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-0.1.2.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-v0.1.2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b11d1a590246adf44249cf7b72a4af10b825562a
+          persist-credentials: false
+      - name: Verify existing Android and Windows downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd website/downloads
+          sha256sum --check ../SHA256SUMS.txt
+          test -s E-VPN-Android.apk
+          test -s E-VPN-Windows.exe
+      - name: Publish verified release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/evpn-release-notes.md <<'NOTES'
+          A VPN client for developers, part of the EL Ecosystem. Created by Ali Raed.
+
+          ## Downloads
+
+          - **E-VPN-Android.apk** — Android 14 or newer; arm64-v8a and x86_64. Import your own WireGuard configuration.
+          - **E-VPN-Windows.exe** — Portable x64 application for Windows 10/11. Requires .NET Framework 4.8 and the official Cloudflare WARP desktop client. Complete WARP onboarding before use.
+          - **SHA256SUMS.txt** — SHA-256 checksums for both downloads.
+
+          ## What's new
+
+          - Circular silver EL monogram across Android, Windows and the website.
+          - Preserves the existing connection behavior and Android signing identity.
+
+          ## Developer preview
+
+          Version 0.1.2 is a developer preview. Windows is unsigned. E-VPN operates no VPN gateways and includes no independent kill switch. Android requires a profile supplied by your provider or network administrator; Windows controls the installed WARP service.
+
+          [Website](https://vpn.e-os.space) · [Setup and usage](https://github.com/hiihiinnnn-ux/E-VPN#readme) · [Build instructions](https://github.com/hiihiinnnn-ux/E-VPN/blob/v0.1.2/BUILD.md)
+          NOTES
+
+          if gh release view v0.1.2 >/dev/null 2>&1; then
+            echo "Release v0.1.2 already exists. Inspect it before changing assets."
+            exit 1
+          fi
+          gh release create v0.1.2 \
+            --target b11d1a590246adf44249cf7b72a4af10b825562a \
+            --title "E-VPN v0.1.2 — Android & Windows" \
+            --notes-file /tmp/evpn-release-notes.md \
+            --draft \
+            website/downloads/E-VPN-Android.apk \
+            website/downloads/E-VPN-Windows.exe \
+            website/SHA256SUMS.txt
+          mkdir -p /tmp/evpn-release-verification
+          gh release download v0.1.2 --dir /tmp/evpn-release-verification
+          (cd /tmp/evpn-release-verification && sha256sum --check SHA256SUMS.txt)
+          gh release edit v0.1.2 --draft=false --latest
+          gh release view v0.1.2 --json url,assets,isDraft
