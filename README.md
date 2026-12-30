@@ -2,7 +2,7 @@
 
 **A VPN client for developers, part of the EL Ecosystem.**
 
-[Website](https://vpn.e-os.space) · [Android APK](https://vpn.e-os.space/downloads/E-VPN-Android.apk) · [Windows EXE](https://vpn.e-os.space/downloads/E-VPN-Windows.exe) · [SHA-256](website/SHA256SUMS.txt)
+[Website](https://vpn.e-os.space) · [Latest release](https://github.com/hiihiinnnn-ux/E-VPN/releases/latest) · [Android APK](https://github.com/hiihiinnnn-ux/E-VPN/releases/latest/download/E-VPN-Android.apk) · [Windows EXE](https://github.com/hiihiinnnn-ux/E-VPN/releases/latest/download/E-VPN-Windows.exe) · [SHA-256](https://github.com/hiihiinnnn-ux/E-VPN/releases/latest/download/SHA256SUMS.txt)
 
 **0.1.2 · Developer preview** by Ali Raed
 
