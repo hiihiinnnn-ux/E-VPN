@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-VPN · iPhone</title>
+<meta name="description" content="Set up a VPN on iPhone and launch your own Apple shortcut from the E-VPN web app.">
+<meta name="theme-color" content="#121212">
+<meta name="apple-mobile-web-app-title" content="E-VPN">
+<link rel="apple-touch-icon" href="/mark.png?v=012">
+<link rel="icon" href="/mark.png?v=012">
+<link rel="manifest" href="/iphone/manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+html{background:#121212;color:#f7f7f7;color-scheme:dark;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{max-width:510px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 20px calc(34px + env(safe-area-inset-bottom))}
+header,.brand,.launch,.link,summary{display:flex;align-items:center}
+header,summary{justify-content:space-between}
+header{padding:9px 0 18px;border-bottom:1px solid #ffffff20}
+a,button{color:inherit;font:inherit;text-underline-offset:4px;cursor:pointer}
+.brand,.launch,.link{text-decoration:none;gap:10px;font-weight:600}
+.brand{font-size:19px;letter-spacing:-.5px}
+img{border-radius:10px}
+button,.link{background:transparent;border:1px solid #ffffff36;border-radius:30px;font-size:14px;padding:8px 16px}
+button{min-height:42px;color:#ddd}
+a:active,button:active,summary:active{opacity:.76}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.hero{margin:22px 0 28px;text-align:center;border-radius:34px;padding:28px 0 22px;overflow:hidden;background:linear-gradient(152deg,#424242,#252525 58%,#191919);box-shadow:inset 0 1px 2px #ffffff4d,0 8px 32px #0003}
+small{font:12px ui-monospace,monospace;letter-spacing:1.75px;color:#d2d2d2}
+h1{font-size:clamp(34px,10vw,46px);font-weight:550;letter-spacing:-1.7px;line-height:1.2;margin:7px auto 0}
+.stage{isolation:isolate;position:relative;padding:25px 0}
+#wave{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.launch{width:fit-content;max-width:92%;margin:auto;padding:16px 25px;border-radius:36px;background:#f5f5f5;color:#141414;box-shadow:0 0 0 5px #252525,0 8px 17px #0005}
+p,ol{margin:0;color:#c2c2c2;font-size:15px}
+.hero p{padding:0 23px;font-size:14px;color:#d6d6d6;text-wrap:pretty}
+h2{font-size:20px;margin:0 3px 10px;font-weight:550}
+details{border-top:1px solid #ffffff20}
+summary{min-height:60px;gap:10px;cursor:pointer;list-style:none;font-size:16px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary:before{content:attr(data-n);font:13px ui-monospace,monospace;color:#aaa}
+summary:after{content:"";width:8px;height:8px;border-inline-end:1.6px solid #bbb;border-bottom:1.6px solid #bbb;flex:none;transform:rotate(45deg);margin:0 5px 4px}
+[dir=rtl] summary:after{transform:rotate(-45deg)}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+[dir=rtl] details[open] summary:after{transform:rotate(135deg)}
+summary span{flex:1}
+section{padding:0 4px 20px}
+ol{padding-inline-start:20px}
+li+li{margin-top:9px}
+.link{width:fit-content;min-height:44px;margin:14px 0 0;background:#242424}
+.link svg{flex-shrink:0}
+aside{padding-top:15px;margin-top:18px;border-top:1px solid #ffffff14}
+aside p{font-size:14px;color:#bdbdbd}
+footer{border-top:1px solid #ffffff20;padding-top:18px;font-size:12px;color:#aaa;text-align:center}
+[lang=ar] h1{letter-spacing:0;font-size:34px}
+[lang=ar] p,[lang=ar] li{line-height:1.75}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header><a class="brand" dir="ltr" href="/"><img src="/mark.png?v=012" width="38" height="38" alt="">E-VPN</a><button lang="ar" id="lang">العربية</button></header>
+<main>
+<div class="hero">
+<small dir="ltr">iPhone · iOS 16.4+</small>
+<h1 data-ar="اختصار الاتصال">VPN shortcut</h1>
+<div class="stage">
+<svg id="wave" viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#ffffff" stroke-width=".8" stroke-opacity=".24"></svg>
+<a class="launch" href="shortcuts://run-shortcut?name=E-VPN">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6 6a9 9 0 1 0 12 0"/></svg>
+<span data-ar="تشغيل اختصار E-VPN">Run E-VPN</span></a>
+</div>
+<p data-ar="جهّز الاختصار أدناه أولاً. الزر يشغّله في تطبيق الاختصارات. تأكّد من حالة الاتصال في إعدادات الآيفون.">Set up your shortcut below first. This button runs it in Apple Shortcuts. Check VPN status in iPhone Settings.</p>
+</div>
+<h2 data-ar="الإعداد لمرة واحدة">One-time setup</h2>
+<details open>
+<summary data-n="01"><span data-ar="اختيار اتصال VPN">Choose a VPN connection</span></summary>
+<section>
+<p data-ar="عندك اتصال VPN يعمل على الآيفون؟ انتقل للخطوة الثانية. إذا ما عندك سيرفر، نزّل تطبيق Cloudflare المجاني وافتحه، ووافق على إضافة إعدادات VPN. اختر وضع WARP وجرّب الاتصال.">Already have a working VPN on your iPhone? Skip to step 2. Otherwise, install and open Cloudflare’s free app, allow its VPN configuration, select WARP and test the connection.</p>
+<a class="link" href="https://apps.apple.com/app/id1423538627" dir="ltr">1.1.1.1 + WARP · App Store <svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
+<aside>
+<p data-ar="عندك ملف WireGuard خاص بيك؟ استورده من تطبيق WireGuard باختيار ‎+‎ ثم Create from file or archive. احتفظ بالملف على جهازك ولا تشاركه.">Have a private WireGuard file? In WireGuard, tap + and choose Create from file or archive. Keep your file private.</p>
+<a class="link" href="https://apps.apple.com/app/id1441195209" dir="ltr">WireGuard · App Store <svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
+</aside>
+</section>
+</details>
+<details>
+<summary data-n="02"><span data-ar="إنشاء اختصار E-VPN">Create your E-VPN shortcut</span></summary>
+<section>
+<ol>
+<li data-ar="افتح تطبيق «الاختصارات» واضغط ‎+‎. سمِّ الاختصار E-VPN بالضبط. إذا عندك اختصار بهذا الاسم، راجع محتواه قبل تشغيله.">Open Shortcuts and tap +. Name the shortcut exactly E-VPN. If you already have one with this name, review it before running it.</li>
+<li data-ar="أضف إجراء Set VPN واختر اتصالك. اختر Toggle للتبديل إذا كان متاحاً، أو Connect للاتصال فقط.">Add the Set VPN action and select your VPN. Choose Toggle if available, or Connect to connect only.</li>
+<li data-ar="احفظه وجرّبه في الاختصارات، بعدها استخدم الزر أعلاه. إذا ما ظهر اتصالك بالقائمة أو ما اشتغل، استخدم تطبيق المزوّد مباشرةً.">Save and test it in Shortcuts, then use the button above. If your VPN is missing or the action fails, use your provider’s app directly.</li>
+</ol>
+<a class="link" href="shortcuts://create-shortcut"><span data-ar="إنشاء اختصار">Create shortcut</span><svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>
+</details>
+<details>
+<summary data-n="03"><span data-ar="إضافة الأيقونة للشاشة الرئيسية">Add to Home Screen</span></summary>
+<section>
+<p data-ar="افتح هذه الصفحة في Safari، اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية». فعّل «فتح كتطبيق ويب» إذا ظهر الخيار، ثم اضغط «إضافة».">In Safari, open the Share menu and choose Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p>
+</section>
+</details>
+<footer data-ar="هذه واجهة ويب. مزوّد الـVPN يتولّى الاتصال. لا يقرأ الموقع مفاتيحك أو حالة اتصالك.">This web app launches your shortcut. Your VPN provider handles the connection. This page cannot read your keys or connection status.</footer>
+</main>
+<script>
+const root = document.documentElement;
+const button = document.getElementById('lang');
+const captions = [...document.querySelectorAll('[data-ar]')];
+captions.forEach(el => el.dataset.en = el.textContent);
+function setLanguage(ar) {
+  root.lang = ar ? 'ar' : 'en';
+  root.dir = ar ? 'rtl' : 'ltr';
+  button.lang = ar ? 'en' : 'ar';
+  button.textContent = ar ? 'English' : 'العربية';
+  document.querySelector('.brand').href = ar ? '/#ar' : '/';
+  captions.forEach(el => el.textContent = el.dataset[root.lang]);
+}
+let preferred = navigator.language || 'en';
+try { preferred = localStorage.getItem('evpn-lang') || preferred; } catch {}
+setLanguage(location.hash === '#ar' || (location.hash !== '#en' && preferred.startsWith('ar')));
+button.onclick = () => {
+  setLanguage(root.lang !== 'ar');
+  history.replaceState(null, '', '#' + root.lang);
+  try { localStorage.setItem('evpn-lang', root.lang); } catch {}
+};
+const wave = document.getElementById('wave');
+for(let i = -10; i <= 10; i++) {
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d', 'M-4 ' + (54+i*2) + ' C65 ' + (100-i*4) + ' 104 ' + (-36+i*6) + ' 210 55 S344 ' + (44-i*6) + ' 424 ' + (50+i*2));
+  wave.append(path);
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/iphone/sw.js').catch(() => {});
+</script>
+</body>
+</html>

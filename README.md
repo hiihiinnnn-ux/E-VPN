@@ -25,6 +25,16 @@ For a development subnet, use a profile that routes your private CIDR to an auth
 
 The imported copy is encrypted locally with AES-GCM using Android Keystore. The original download remains separate. Keep it private. Disconnect before replacing or removing a profile. No profile or secret belongs in this repository.
 
+## iPhone
+
+Open [iPhone setup](https://vpn.e-os.space/iphone/) in Safari on iOS 16.4 or newer. The web app launches a shortcut you create in Apple Shortcuts. It cannot establish a tunnel or report VPN status itself. There is no native iOS package in this release.
+
+1. Configure and test an existing VPN on your iPhone. Examples include [Cloudflare WARP](https://developers.cloudflare.com/warp-client/get-started/ios/) or [WireGuard](https://apps.apple.com/app/id1441195209) with a private profile.
+2. Create a shortcut named **E-VPN** with **Set VPN**, select a supported connection and test the shortcut. Review any existing shortcut of the same name first. Use your provider's app if the profile is unavailable in Shortcuts.
+3. In Safari choose **Share → Add to Home Screen**. Enable **Open as Web App** if offered. Tap **Run E-VPN** to open the shortcut and verify the result in iOS Settings.
+
+The launcher caches its page, icon and manifest for offline access. It never requests VPN credentials or profiles.
+
 ## Windows
 
 Requires x64 Windows 10 or 11, .NET Framework 4.8 and the [official Cloudflare WARP desktop client](https://developers.cloudflare.com/warp-client/get-started/windows/). Finish Cloudflare's onboarding before running the portable executable. The Windows build is unsigned and some application control policies block it. Respect device policy.

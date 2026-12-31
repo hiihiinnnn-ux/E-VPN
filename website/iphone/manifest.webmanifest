@@ -1,0 +1,11 @@
+{
+  "name": "E-VPN",
+  "short_name": "E-VPN",
+  "description": "Launch your E-VPN shortcut on iPhone.",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "theme_color": "#121212",
+  "background_color": "#121212",
+  "icons": [{ "src": "/mark.png?v=012", "type": "image/png", "sizes": "256x256" }]
+}

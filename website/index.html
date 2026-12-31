@@ -35,7 +35,7 @@ figure{margin:0;justify-self:center;width:min(100%,356px)}.mock{background:linea
 <a class="action" href="https://github.com/hiihiinnnn-ux/E-VPN/releases/latest/download/E-VPN-Windows.exe" aria-label="Download E-VPN for Windows x64"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>Windows</a>
 <a class="action" href="https://github.com/hiihiinnnn-ux/E-VPN/releases/latest/download/E-VPN-Android.apk" aria-label="Download E-VPN Android APK"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 18a11 11 0 0122 0H1zm5-5a1 1 0 102 0 1 1 0 10-2 0zm10 0a1 1 0 102 0 1 1 0 10-2 0z"/><path d="m5 4 3 5m11-5-3 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Android APK</a>
 </div>
-<div class="under"><a href="#setup" data-ar="متطلبات التشغيل">System requirements</a><a href="https://github.com/hiihiinnnn-ux/E-VPN/releases/latest/download/SHA256SUMS.txt">SHA-256</a></div>
+<div class="under"><a id="iphone" href="/iphone/" data-ar="إعداد الآيفون">iPhone setup</a><a href="#setup" data-ar="متطلبات التشغيل">System requirements</a><a href="https://github.com/hiihiinnnn-ux/E-VPN/releases/latest/download/SHA256SUMS.txt">SHA-256</a></div>
 </div>
 <figure>
 <div class="mock"><div class="demoHead"><span class="brand"><img src="mark.png?v=012" alt="">E-VPN</span><span>UI preview</span></div>
@@ -56,7 +56,8 @@ figure{margin:0;justify-self:center;width:min(100%,356px)}.mock{background:linea
 <script>
 const lang=document.getElementById('lang'),doc=document.documentElement;
 const captions=[...document.querySelectorAll('[data-ar]')];captions.forEach(el=>el.dataset.en=el.textContent);
-lang.onclick=()=>{const ar=doc.lang==='en';doc.lang=ar?'ar':'en';doc.dir=ar?'rtl':'ltr';lang.textContent=ar?'English':'العربية';captions.forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en)};
+lang.onclick=()=>{const ar=doc.lang==='en';document.getElementById('iphone').href=ar?'/iphone/#ar':'/iphone/#en';doc.lang=ar?'ar':'en';doc.dir=ar?'rtl':'ltr';lang.textContent=ar?'English':'العربية';captions.forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en)};
+if(location.hash==='#ar')lang.click();
 const ctx=document.querySelector('canvas').getContext('2d');ctx.scale(2,2);
 function waves(t){ctx.clearRect(0,0,380,178);for(let i=0;i<31;i++){const a=i/30;ctx.beginPath();for(let x=-190;x<=190;x+=2)ctx.lineTo(x+190,89+Math.sin(x*.021+a*2+t)*23+Math.sin(x*.035-a*1.6)*12+(a-.5)*66);ctx.strokeStyle='rgba(255,255,255,'+(.085+(.15+.1*t)*Math.sin(a*Math.PI))+')';ctx.lineWidth=.8;ctx.stroke()}}
 let frame;waves(0);const sw=document.getElementById('switch');sw.onclick=()=>{const on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(on));document.getElementById('state').textContent=on?'Connected':'Disconnected';const start=performance.now();cancelAnimationFrame(frame);function draw(now){let t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-start)/380);waves(on?t:1-t);if(t<1)frame=requestAnimationFrame(draw)}frame=requestAnimationFrame(draw)};
